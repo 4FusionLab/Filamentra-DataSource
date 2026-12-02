@@ -136,6 +136,7 @@ def main() -> None:
     logo_source = DEMO / "assets" / "brand" / "4fusionlab-logo.svg"
     logo_destination = destination / "assets" / "brand"
     logo_destination.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(DEMO / "assets" / "brand" / "filamentra-icon.png", logo_destination)
     shutil.copy2(logo_source, logo_destination / logo_source.name)
     cairosvg.svg2png(url=str(logo_source), write_to=str(logo_destination / "4fusionlab-logo.png"),
                      output_width=512, output_height=512)
